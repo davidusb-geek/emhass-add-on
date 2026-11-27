@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+### Feature
+- Configuration options `emhass_allowed_hosts` (the server names EMHASS answers to on port 5000) and `emhass_frame_ancestors` (the pages that may show EMHASS on port 5000 in a frame). Needs the EMHASS release that reads them from `options.json`; v0.19.0 ignores them.
+
 ## 0.19.0 - 2026-11-25
 
 Version 0.19.0 is a major release featuring a **modernized Web UI**, **native federated multi-site optimization**, and important **security hardening** improvements:
