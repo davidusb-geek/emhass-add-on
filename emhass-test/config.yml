@@ -32,6 +32,8 @@ schema:
   hass_url: "str?" #optional
   long_lived_token: "password?" #optional
   emhass_api_token: "password?" #optional
+  emhass_allowed_hosts: "str?" #optional, limits the server names EMHASS answers to on port 5000
+  emhass_frame_ancestors: "str?" #optional, pages that may show EMHASS on port 5000 in a frame
   data_path: "list(default|/config|/data|/share|/share/emhass)?" #optional
   config_path: "list(default|/config/config.json|/share/config.json|/share/emhass/config.json)?" #optional
   time_zone: "match((\\w+)?(\\/)(\\w+))?" #optional

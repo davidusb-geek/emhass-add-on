@@ -34,6 +34,8 @@ schema:
   hass_url: "str?" #optional
   long_lived_token: "password?" #optional
   emhass_api_token: "password?" #optional
+  emhass_allowed_hosts: "str?" #optional, limits the server names EMHASS answers to on port 5000
+  emhass_frame_ancestors: "str?" #optional, pages that may show EMHASS on port 5000 in a frame
   participant_token: "password?" #optional, the token a coordinator presents to this EMHASS
   remote_solver_tokens: # the tokens of the remote solvers the site names, each under its token_secret
     - name: "match(^[a-z][a-z0-9_]{0,31}$)"

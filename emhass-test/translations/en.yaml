@@ -2,6 +2,12 @@ configuration:
   server_ip:
    name: server_ip, binds the webserver server to an ip address/range
    description: default 0.0.0.0, which sallows the server to listen to all network interfaces accessible inside the docker container
+  emhass_allowed_hosts:
+    name: Server names EMHASS answers to (port 5000)
+    description: Leave empty to answer to any name, which is the default. When set, EMHASS on port 5000 answers only to the names listed here, plus IP addresses, names without a dot and names under .local, .lan, .home, .home.arpa, .internal, .localdomain and .localhost. Any other name gets a 403. A change (a button or form) sent from a page that is not EMHASS itself also gets a 403, unless that page's host is listed here. Separate entries with commas or spaces, for example emhass.example.com or *.example.org (that name and every name below it). The EMHASS panel in the sidebar is not affected.
+  emhass_frame_ancestors:
+    name: Pages allowed to show EMHASS in a frame (port 5000)
+    description: By default only EMHASS itself may show EMHASS in a frame, and the EMHASS panel in the sidebar works with that. Only needed for a dashboard card that embeds EMHASS from port 5000 (an iframe or webpage card). Enter the origin of that page, with http:// or https:// and the port but no path, for example http://homeassistant.local:8123, or same-host for pages on any port of the host EMHASS is reached by. Listing the Home Assistant origin also lets other add-on panels and files under /local/ show EMHASS in a frame, and same-host lets every web page on that host do so. For a public name, same-host needs that name under Server names EMHASS answers to as well. Separate entries with commas or spaces. Leave empty if unsure.
   hass_url:
     name: URL, the Home Assistant instance
     description: hass_url (Default "empty").If using the supervisor (this Home Assistant) you can leave this to the default "empty" value. Otherwise enter the URL (Ex. http://localhost:8123/) of your external Home Assistant instance.
