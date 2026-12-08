@@ -16,7 +16,7 @@ ports_description:
 webui: http://[HOST]:[PORT:5000]
 map:
   - share:rw
-  - type: addon_config
+  - type: app_config
     path: /config
     read_only: False
 init: false
