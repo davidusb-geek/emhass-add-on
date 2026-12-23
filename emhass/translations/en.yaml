@@ -20,6 +20,9 @@ configuration:
   long_lived_token:
     name: Long-Lived Access Token of the Home Assistant instance
     description: long_lived_token (Default "empty").If using the supervisor (this Home Assistant) you can leave this to the default "empty" value.  Otherwise enter the Long-Lived Access Token for your Home Assistant instance, this can be created from the Lovelace profile page.
+  emhass_api_token:
+    name: EMHASS API token
+    description: Token that automations must send to call the EMHASS API on port 5000. Leave empty for EMHASS to generate one; you can read it in the web UI with the key icon.
   data_path:
     name: Set folder path where EMHASS data will be stored
     description: data_path (Default default), selecting /data/ will store data in an enclosed folder, only accessible by the addon itself. Select /share, /share/emhass or /config to store data in a mounted folder, accessible outside of the addon.
@@ -59,3 +62,5 @@ configuration:
   victoriametrics_password:
     name: VictoriaMetrics password
     description: Password for HTTP Basic authentication with VictoriaMetrics (use_victoriametrics). Leave empty if no authentication is required.
+network:
+  5000/tcp: Web interface and API

@@ -1,0 +1,73 @@
+configuration:
+  server_ip:
+    name: server_ip, vincula el servidor web a una dirección o rango IP
+    description: El valor predeterminado es 0.0.0.0, que permite al servidor escuchar en todas las interfaces de red accesibles dentro del contenedor Docker.
+  emhass_allowed_hosts:
+    name: Nombres de servidor a los que responde EMHASS (puerto 5000)
+    description: Déjalo vacío para responder a cualquier nombre; ese es el valor predeterminado. Si se indica, EMHASS en el puerto 5000 solo responde a los nombres de esta lista, además de direcciones IP, nombres sin punto y nombres bajo .local, .lan, .home, .home.arpa, .internal, .localdomain y .localhost. Cualquier otro nombre recibe un 403. Un cambio (un botón o un formulario) enviado desde una página que no es EMHASS también recibe un 403, salvo que el host de esa página esté en esta lista. Separa las entradas con comas o espacios, por ejemplo emhass.example.com o *.example.org (ese nombre y todos los que cuelgan de él). El panel de EMHASS en la barra lateral no se ve afectado.
+  emhass_frame_ancestors:
+    name: Páginas autorizadas a mostrar EMHASS en un marco (puerto 5000)
+    description: De forma predeterminada solo EMHASS puede mostrar EMHASS en un marco, y el panel de EMHASS en la barra lateral funciona así. Solo hace falta para una tarjeta del panel que incruste EMHASS desde el puerto 5000 (una tarjeta iframe o de página web). Introduce el origen de esa página, con http:// o https:// y el puerto pero sin ruta, por ejemplo http://homeassistant.local:8123, o same-host para páginas en cualquier puerto del host por el que se llega a EMHASS. Incluir el origen de Home Assistant también permite que otros paneles de apps y archivos bajo /local/ muestren EMHASS en un marco, y same-host lo permite a cualquier página web de ese host. Para un nombre público, same-host también necesita ese nombre en Nombres de servidor a los que responde EMHASS. Separa las entradas con comas o espacios. Déjalo vacío si no estás seguro.
+  participant_token:
+    name: Token de participante (ofrecer este EMHASS a un coordinador)
+    description: El token que otro EMHASS (un coordinador) debe presentar para planificar con este, de al menos 16 caracteres. Configúralo junto con participant_api en la configuración de EMHASS. Los coordinadores llegan a este EMHASS en el puerto 5000 en /participant, no a través de la barra lateral de Home Assistant.
+  remote_solver_tokens:
+    name: Tokens de solucionadores remotos (coordinar otro EMHASS)
+    description: Una entrada por cada EMHASS remoto que nombra la configuración de tu instalación. name es el token_secret del remoto (una letra minúscula, seguida de hasta 31 letras minúsculas, dígitos o _), token es el token de participante de ese EMHASS. No se permiten nombres de secretos reservados de EMHASS (como hass_url, long_lived_token, emhass_api_token o participant_token).
+    fields:
+      name:
+        name: Nombre
+        description: El token_secret del EMHASS remoto.
+      token:
+        name: Token
+        description: El token de participante de ese EMHASS remoto.
+  hass_url:
+    name: URL de la instancia de Home Assistant
+    description: hass_url (predeterminado "empty"). Si usas el Supervisor (este Home Assistant) puedes dejar el valor predeterminado "empty". Si no, introduce la URL (p. ej. http://localhost:8123/) de tu instancia externa de Home Assistant.
+  long_lived_token:
+    name: Token de acceso de larga duración de la instancia de Home Assistant
+    description: long_lived_token (predeterminado "empty"). Si usas el Supervisor (este Home Assistant) puedes dejar el valor predeterminado "empty". Si no, introduce el token de acceso de larga duración de tu instancia externa de Home Assistant; se puede crear desde la página de perfil de Lovelace.
+  emhass_api_token:
+    name: Token de la API de EMHASS
+    description: Token que deben enviar las automatizaciones que llaman a la API de EMHASS en el puerto 5000. Déjalo vacío para que EMHASS genere uno; puedes leerlo en la interfaz web con el icono de llave.
+  data_path:
+    name: Carpeta donde se guardarán los datos de EMHASS
+    description: data_path (predeterminado default). /data/ guarda los datos en una carpeta cerrada, accesible solo por la propia app. /share, /share/emhass o /config los guarda en una carpeta montada, accesible desde fuera de la app.
+  config_path:
+    name: Ruta del archivo de configuración de EMHASS
+    description: config_path (predeterminado default). default o /config/config.json guarda el archivo de configuración en la carpeta addons_configs/ de Home Assistant.
+  time_zone:
+    name: Zona horaria de tu sistema
+    description: time_zone (predeterminado Europe/Paris). Se asigna automáticamente si usas el Supervisor.
+  Latitude:
+    name: Latitud de tu sistema
+    description: Latitude (predeterminado 45.0). Se asigna automáticamente si usas el Supervisor. Se usa para solar.forecast y el scraper de ubicación, y para estimar la nubosidad si se selecciona Solcast.
+  Longitude:
+    name: Longitud de tu sistema
+    description: Longitude (predeterminado 6.0). Se asigna automáticamente si usas el Supervisor. Se usa para solar.forecast y el scraper de ubicación, y para estimar la nubosidad si se selecciona Solcast.
+  Altitude:
+    name: Altitud de tu sistema
+    description: Altitude (predeterminado 100.0). Se asigna automáticamente si usas el Supervisor.
+  solcast_api_key:
+    name: Clave de la API de Solcast
+    description: La clave de la API de Solcast (weather_forecast_method=solcast).
+  solcast_rooftop_id:
+    name: ID de tejado de Solcast
+    description: El ID de tejado de Solcast (weather_forecast_method=solcast).
+  solar_forecast_kwp:
+    name: Potencia pico FV instalada en kW
+    description: La potencia pico FV instalada en kW usada para la llamada a la API solar.forecast (weather_forecast_method=solar.forecast).
+  influxdb_username:
+    name: Usuario de InfluxDB
+    description: Usuario para autenticarse en InfluxDB. Déjalo vacío si no hace falta autenticación.
+  influxdb_password:
+    name: Contraseña de InfluxDB
+    description: Contraseña para autenticarse en InfluxDB. Déjala vacía si no hace falta autenticación.
+  victoriametrics_username:
+    name: Usuario de VictoriaMetrics
+    description: Usuario para la autenticación HTTP Basic con VictoriaMetrics (use_victoriametrics). Déjalo vacío si no hace falta autenticación.
+  victoriametrics_password:
+    name: Contraseña de VictoriaMetrics
+    description: Contraseña para la autenticación HTTP Basic con VictoriaMetrics (use_victoriametrics). Déjala vacía si no hace falta autenticación.
+network:
+  5000/tcp: Interfaz web y API
