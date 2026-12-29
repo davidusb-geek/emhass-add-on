@@ -25,7 +25,7 @@ configuration:
     description: data_path (Default default), selecting /data/ will store data in an enclosed folder, only accessible by the addon itself. Select /share, /share/emhass or /config to store data in a mounted folder, accessible outside of the addon.
   config_path:
     name: Set the path for the EMHASS configuration file
-    description: config_path (Default default), selecting default or /config/config.json will store the config file in the Home Assistant addons_configs/ folder. Other add-ons, including file-sharing ones, can write to /share. With a config_path under /share, a stored database login or remote solver token is held (EMHASS does not contact the server) when its server is changed in config.json, or when it was added after the first start of EMHASS 0.21.0 or later, until a Home Assistant administrator confirms the server on the configuration page of the EMHASS web UI, opened from the sidebar.
+    description: config_path (Default default), selecting default or /config/config.json will store the config file in the Home Assistant addons_configs/ folder. Other add-ons, including file-sharing ones, can write to /share. With a config_path under /share, a stored database login or remote solver token is held (EMHASS does not contact the server) when its server is changed in config.json, or when it was added after the first start of EMHASS 0.21.0 or later and its server was not already trusted for it, until a Home Assistant administrator confirms the server on the configuration page of the EMHASS web UI, opened from the sidebar.
   time_zone:
     name: The time zone of your system.
     description: time_zone, (Default Europe/Paris) this is automatically set if your are using the supervisor.
