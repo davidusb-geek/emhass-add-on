@@ -6,6 +6,11 @@ EMHASS v0.21.0 refreshes the user experience with a new dark theme and README vi
 
 **Upgrade notice:** In order to keep an upgraded `skforecast` the following action is needed by users: models fitted with a previous EMHASS version must be fitted again with `forecast-model-fit` (and tuned again if they were tuned).
 
+**Stored logins and their servers:** this version keeps each stored InfluxDB or VictoriaMetrics login and each remote solver token with its confirmed server (`server_pins.json` in the add-on's own `/data` folder). The first start trusts the servers `config.json` names, so most installs need no action. The exceptions are a `/share/config.json` taken up as below, and a `config.json` outside `/share` that is a link or whose path leads into `/share` through one: there, logins and tokens are held until confirmed, also at the first start. A login or token that is removed keeps its confirmed server, so it is not held when it is added again for that server.
+- A server that is changed in `config.json` later is held: it is not contacted and does not get the login. A Home Assistant administrator confirms it in a box on the EMHASS configuration page, opened from the Home Assistant sidebar.
+- With `config_path` left at its default, EMHASS uses `/config/config.json` when there is one and ignores `/share/config.json`. When there is none, `/share/config.json` is moved into `/config`, but only when it is a regular file, and only at the first start of this version or while no login or token is stored. After the move, logins and tokens are held until confirmed. When those conditions are not met, the file is left where it is, EMHASS starts with the default configuration, and the log says how to use the file.
+- A `config_path` under `/share` is trusted at the first start of this version for the logins and tokens stored then. A new login or token added later is held until confirmed, and the log warns at every start while any login or token is stored.
+
 ### Improvement
 - feat(ui): modern dark theme (CSS only) (@smarthomejunkie)
 - build(deps): bump the codeql-action group with 2 updates (@dependabot[bot])
